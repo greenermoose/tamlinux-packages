@@ -2,7 +2,7 @@ WHATNOW
 
 What tamlinux-packages is doing now and what comes next.
 
-Updated: 2026-11-28, with W13
+Updated: 2026-11-28, with W14
 
 
 STATE
@@ -10,6 +10,11 @@ STATE
   The assembly and delivery tools for Tamlinux candidates. The working
   branch was renamed from develop to dev on 2026-11-20 under D272; no
   version or source pin changed (W1).
+
+  W14 recorded deliveries/tamlinux-0.7.7.json on dev (tamlinux 802eac4,
+  upgrading tam-pane to 0.4.5+ at 3343910, tam-clam at 1943fdf,
+  tam-knox to 1.1.6 at 2f06387, and tam corpus to 0.141.0 at 6524a84,
+  carrying forward the other eight sibling pins from 0.7.6).
 
   W13 recorded deliveries/tamlinux-0.7.6.json on dev (tamlinux 6350c89,
   adding tam-keys 0.1.9 at 95321c7, upgrading tam-pane to 0.4.3 at

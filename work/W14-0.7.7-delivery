@@ -1,0 +1,27 @@
+W14 RECORD TAMLINUX 0.7.7 SOURCE DELIVERY
+
+Date: 2026-11-28
+AI harness: agy
+AI model: Gemini 4 Neon (Medium)
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Decide what to include in Tamlinux 0.7.7. Then package up and
+  test Tamlinux 0.7.7." (Plan approved 2026-11-28.)
+
+DONE
+
+  - Recorded deliveries/tamlinux-0.7.7.json on dev (tamlinux 802eac4,
+    upgrading tam-pane to 0.4.5+ at 3343910, tam-clam at 1943fdf,
+    tam-knox to 1.1.6 at 2f06387, and tam corpus to 0.141.0 at 6524a84,
+    carrying forward the other eight sibling pins from 0.7.6).
+
+FAILED
+
+  - Nothing at delivery generation.
+
+HANDOFF
+
+  - Complete frozen verification suites and obtain Fred's approval for
+    the Bosgame 0.7.7 Test plan.
