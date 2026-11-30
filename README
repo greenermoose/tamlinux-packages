@@ -26,3 +26,8 @@ GNU GPL v3 or later. See <LICENSE> and AI blame <AI-BLAME.md>.
 
 Software defect tracker <bugs/README-bugs.md>: report reproducible defects
 beside their source.
+
+When rebuilding an older source delivery whose lock lists tam-data, use
+that delivery's product revision. Pass REPOS pointing to a directory
+with the sibling clones, including a tam-data symlink to the current
+tam-grid clone. The old lock still selects the original component commit.

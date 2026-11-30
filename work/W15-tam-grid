@@ -12,7 +12,8 @@ GUIDANCE
 DONE
 
   Updated the current component name in the README. Existing delivery
-  records retain their original pins.
+  records retain their original pins. Documented the clone alias used
+  when rebuilding from an old pin.
 
 FAILED
 
