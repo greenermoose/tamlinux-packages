@@ -2,10 +2,12 @@ WHATNOW
 
 What tamlinux-packages is doing now and what comes next.
 
-Updated: 2026-11-28, with W14
+Updated: 2026-11-30, with W15
 
 
 STATE
+
+  Use tam-grid in the package README.
 
   The assembly and delivery tools for Tamlinux candidates. The working
   branch was renamed from develop to dev on 2026-11-20 under D272; no
