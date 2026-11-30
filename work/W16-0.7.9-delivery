@@ -1,0 +1,26 @@
+W16 TAMLINUX 0.7.9 SOURCE DELIVERY
+
+Date: 2026-11-30
+AI harness: codex 0.172.0
+AI model: gpt-6.2-sol
+Transcript: Retained privately by the author.
+Commits: Product 27dfe0c; this record accompanies the delivery commit.
+
+GUIDANCE
+
+  Fred: "Package up and test Tamlinux 0.7.9"
+  Fred: "Keep going"
+
+DONE
+
+  - Recorded the source delivery from the staged 0.7.9 build.
+  - Verified all 17 requested source revisions, product and assembly
+    checks, staged preflight, and isolated 0.7.8 to 0.7.9 rollback.
+
+FAILED
+
+  Nothing in the final checks.
+
+HANDOFF
+
+  Complete the target-bound live Test after the separate install approval.
