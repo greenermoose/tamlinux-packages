@@ -2,10 +2,12 @@ WHATNOW
 
 What tamlinux-packages is doing now and what comes next.
 
-Updated: 2026-12-01, with W17
+Updated: 2026-12-01, with W18
 
 
 STATE
+
+  The Guide development owners are tam-bud and tam-alot (W18).
 
   W17 records the Tamlinux 0.7.10 source delivery, adding tam-math 0.1.0
   and updating all 18 other pinned components. All 20 requested source

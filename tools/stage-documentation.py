@@ -12,7 +12,7 @@ import tarfile
 
 
 def _default_archwiki_preprocessor():
-    candidate = Path(__file__).resolve().parents[2] / 'tam/tools/build-archwiki-tam.py'
+    candidate = Path(__file__).resolve().parents[2] / 'tam-alot/tools/build-archwiki-tam.py'
     return candidate if candidate.is_file() else None
 
 

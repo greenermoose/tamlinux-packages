@@ -66,24 +66,24 @@ class Workflow(unittest.TestCase):
 
     def test_unrelated_dirty_work_is_left_out_of_selection(self):
         # Corpus edits in tam must not block packaging that only pins HEAD.
-        (self.root/'tam/knowledge').mkdir(parents=True, exist_ok=True)
-        (self.root/'tam/knowledge/index.html').write_text('local corpus draft\n')
-        (self.root/'tam/knowledge/about.html').write_text('local about draft\n')
+        (self.root/'tam-bud/knowledge').mkdir(parents=True, exist_ok=True)
+        (self.root/'tam-bud/knowledge/index.html').write_text('local corpus draft\n')
+        (self.root/'tam-bud/knowledge/about.html').write_text('local about draft\n')
         (self.root/'tamlinux/source').write_text('unclaimed product draft\n')
         # Real packaging compares tam HEAD to the assembly lock; keep them equal
         # so only the uncommitted drafts exist outside the selection.
         packages = self.root/'tamlinux-packages'
-        lock = {'nodes': {'root': {'inputs': {'tam': 'tam'}},
-                          'tam': {'locked': {'rev': self.git(self.root/'tam', 'rev-parse', 'HEAD')}}}}
+        lock = {'nodes': {'root': {'inputs': {'tam-bud': 'tam-bud'}},
+                          'tam-bud': {'locked': {'rev': self.git(self.root/'tam-bud', 'rev-parse', 'HEAD')}}}}
         (packages/'flake.lock').write_text(json.dumps(lock))
-        (self.root/'tam/src').mkdir(exist_ok=True)
-        (self.root/'tam/src/version.h').write_text('#define TAM_COMMAND_VERSION "1.0.0"\n')
-        (self.root/'tam/knowledge/version').write_text('1.0.0\n')
+        (self.root/'tam-bud/src').mkdir(exist_ok=True)
+        (self.root/'tam-bud/src/version.h').write_text('#define TAM_COMMAND_VERSION "1.0.0"\n')
+        (self.root/'tam-bud/knowledge/version').write_text('1.0.0\n')
         selected = self.flow.inspect()
-        self.assertEqual(selected['tam']['paths'], [])
+        self.assertEqual(selected['tam-bud']['paths'], [])
         self.assertEqual(selected['tamlinux']['paths'], [])
-        self.assertEqual(selected['tam']['revision'],
-                         self.git(self.root/'tam', 'rev-parse', 'HEAD'))
+        self.assertEqual(selected['tam-bud']['revision'],
+                         self.git(self.root/'tam-bud', 'rev-parse', 'HEAD'))
 
     def test_owned_dirty_paths_are_selected_while_siblings_remain_local(self):
         repo = self.root/'tamlinux'
@@ -168,14 +168,14 @@ class Workflow(unittest.TestCase):
                 'artifact': 'bin/tam-desktop-test'}
 
     def tam_inclusion(self):
-        repo = self.root/'tam'
+        repo = self.root/'tam-bud'
         (repo/'src').mkdir(exist_ok=True)
         (repo/'knowledge').mkdir(exist_ok=True)
         (repo/'src/version.h').write_text('#define TAM_COMMAND_VERSION "1.2.3"\n')
         (repo/'knowledge/version').write_text('4.5.6\n')
         self.git(repo, 'add', '--', 'src/version.h', 'knowledge/version')
         self.git(repo, 'commit', '-qm', 'Finished tam pair')
-        return {'name': 'tam', 'repo': 'tam', 'revision': self.git(repo, 'rev-parse', 'HEAD'),
+        return {'name': 'tam', 'repo': 'tam-bud', 'revision': self.git(repo, 'rev-parse', 'HEAD'),
                 'sourcePath': '.', 'output': 'tam', 'artifact': 'bin/tam',
                 'versions': {'command': '1.2.3', 'corpus': '4.5.6'}}
 
@@ -192,13 +192,13 @@ class Workflow(unittest.TestCase):
 
     def test_tam_pair_checks_the_pinned_commit_not_a_matching_working_tree(self):
         item = self.tam_inclusion()
-        repo = self.root/'tam'
+        repo = self.root/'tam-bud'
         (repo/'knowledge/version').write_text('4.5.7\n')
         self.git(repo, 'add', '--', 'knowledge/version'); self.git(repo, 'commit', '-qm', 'Newer corpus')
         selected = self.git(repo, 'rev-parse', 'HEAD')
         (repo/'knowledge/version').write_text('4.5.6\n')
         with self.assertRaisesRegex(w.WorkflowError, 'tam: requested'):
-            self.flow.verify_inclusion_sources([item], {'tam': selected})
+            self.flow.verify_inclusion_sources([item], {'tam-bud': selected})
 
     def test_built_tam_binary_and_installed_corpus_must_both_match(self):
         item = self.tam_inclusion()
@@ -301,14 +301,14 @@ class Workflow(unittest.TestCase):
         with patch.object(w,'module',return_value=Prepare()):
             with self.assertRaisesRegex(w.WorkflowError,'simulated build'):
                 self.flow.prepare(word='Package and test the next version of Tamlinux',trailers='AI-Tool: fixture')
-            pinned=json.loads((self.flow.state/'active.json').read_text())['sourceCommits']['tam']
-            (self.root/'tam/knowledge').mkdir(parents=True, exist_ok=True)
-            (self.root/'tam/knowledge/local-draft.md').write_text('unrelated corpus draft\n')
+            pinned=json.loads((self.flow.state/'active.json').read_text())['sourceCommits']['tam-bud']
+            (self.root/'tam-bud/knowledge').mkdir(parents=True, exist_ok=True)
+            (self.root/'tam-bud/knowledge/local-draft.md').write_text('unrelated corpus draft\n')
             with patch.object(self.flow,'publish_sources',side_effect=AssertionError('repeated publication')):
                 with self.assertRaisesRegex(w.WorkflowError,'simulated build'):
                     self.flow.prepare('0.6.2',resume=True,trailers='AI-Tool: fixture')
-            self.assertEqual(self.git(self.root/'tam','rev-parse','HEAD'),pinned)
-            self.assertTrue((self.root/'tam/knowledge/local-draft.md').exists())
+            self.assertEqual(self.git(self.root/'tam-bud','rev-parse','HEAD'),pinned)
+            self.assertTrue((self.root/'tam-bud/knowledge/local-draft.md').exists())
 
     def test_interrupted_commit_recognized_and_newer_edits_refused(self):
         repo=self.root/'tamlinux';parent=self.git(repo,'rev-parse','HEAD');file=repo/'source';file.write_text('selected')
@@ -442,7 +442,7 @@ class Workflow(unittest.TestCase):
     def test_render_version_notes_with_summaries_and_component_fallback(self):
         inclusions = [
             {'name': 'opencode', 'provider': 'mise', 'version': '2.2.5', 'summary': 'Update OpenCode CLI'},
-            {'name': 'tam', 'repo': 'tam', 'versions': {'command': '0.49.1', 'corpus': '0.75.3'}},
+            {'name': 'tam', 'repo': 'tam-bud', 'versions': {'command': '0.49.1', 'corpus': '0.75.3'}},
             {'name': 'tam-boot', 'repo': 'tamlinux', 'revision': '20521a9591fc9b39262b85f005d78c094c141df6',
              'summary': 'Explain startup timeline'},
             {'name': 'tam-meter', 'repo': 'tamlinux', 'revision': '20521a9591fc9b39262b85f005d78c094c141df6'},

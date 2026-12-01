@@ -22,7 +22,8 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENTS = ('libtam', 'tam', 'tamlinux-tools', 'tamlinux')
+COMPONENTS = ('libtam', 'tam-bud', 'tam-alot', 'tamlinux-tools', 'tamlinux')
+LEGACY_COMPONENTS = ('tam',)
 WORD = re.compile(r'(?:please\s+)?package(?:\s+up)?\s+and\s+test\s+(?:the\s+next\s+version\s+of\s+tamlinux|tamlinux\s+(?P<version>(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)))(?:\s+using\s+(?P<backend>nix|tam-bundle))?[.!]?', re.I)
 
 
@@ -119,7 +120,8 @@ def render_version_notes(version, parent_version=None, inclusions=None, componen
             else:
                 bullets.append(f'- {name}')
     if not bullets:
-        ordered = [k for k in COMPONENTS if k in comp_map]
+        ordered = [k for k in ('libtam', *LEGACY_COMPONENTS, *COMPONENTS[1:])
+                   if k in comp_map]
         ordered.extend(k for k in sorted(comp_map) if k not in ordered and k not in ('nixpkgs', 'home-manager'))
         for name in ordered:
             entry = comp_map[name]
@@ -165,7 +167,7 @@ class Workflow:
         if not isinstance(items, list):
             raise WorkflowError('candidate inclusions must be a list')
         for item in items:
-            if (item.get('repo') not in (*COMPONENTS, 'tamlinux-packages') or
+            if (item.get('repo') not in (*COMPONENTS, *LEGACY_COMPONENTS, 'tamlinux-packages') or
                     not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}', item.get('name', '')) or
                     not re.fullmatch(r'[A-Za-z0-9_.+-]+', item.get('output', '')) or
                     (item.get('revision') is not None and not re.fullmatch(r'[0-9a-f]{40}', item['revision']))):
@@ -179,7 +181,7 @@ class Workflow:
                 raise WorkflowError('invalid requested component summary')
             versions = item.get('versions')
             if versions is not None:
-                if (item['name'] != 'tam' or item['repo'] != 'tam' or item['output'] != 'tam' or
+                if (item['name'] != 'tam' or item['repo'] not in ('tam-bud', 'tam') or item['output'] != 'tam' or
                         item['artifact'] != 'bin/tam' or not isinstance(versions, dict) or
                         set(versions) != {'command', 'corpus'} or
                         any(not isinstance(value, str) or not re.fullmatch(
@@ -193,10 +195,11 @@ class Workflow:
             expected = item.get('versions')
             if not expected:
                 continue
-            repo = self.workspace/'tam'
+            owner = 'tam' if pins and 'tam' in pins else 'tam-bud'
+            repo = self.workspace/owner
             try:
-                header = git(repo, 'show', pins['tam']+':src/version.h') if pins else (repo/'src/version.h').read_text()
-                corpus = git(repo, 'show', pins['tam']+':knowledge/version') if pins else (repo/'knowledge/version').read_text().strip()
+                header = git(repo, 'show', pins[owner]+':src/version.h') if pins else (repo/'src/version.h').read_text()
+                corpus = git(repo, 'show', pins[owner]+':knowledge/version') if pins else (repo/'knowledge/version').read_text().strip()
             except (OSError, WorkflowError) as exc:
                 raise WorkflowError('tam: cannot read the selected command/corpus versions') from exc
             command = re.search(r'^#define\s+TAM_COMMAND_VERSION\s+"([^"\n]+)"', header, re.M)
@@ -292,9 +295,9 @@ class Workflow:
     def component_versions(self, name, repo, paths):
         # Version choices belong to the component's development task. Gathering
         # must not silently publish changed tam code/pages under an old version.
-        if name!='tam' or not (self.packages/'flake.lock').exists():return
+        if name not in ('tam', 'tam-bud') or not (self.packages/'flake.lock').exists():return
         lock=json.loads((self.packages/'flake.lock').read_text());nodes=lock['nodes']
-        node=nodes[lock.get('root','root')]['inputs'].get('tam')
+        node=nodes[lock.get('root','root')]['inputs'].get(name)
         before=nodes[node].get('locked',{}).get('rev') if node else None
         if not before:return
         # Only selected dirty paths plus commits already on HEAD. Uncommitted

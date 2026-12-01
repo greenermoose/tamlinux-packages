@@ -1,0 +1,18 @@
+W18 GUIDE SOURCE CUTOVER
+
+Date: 2026-12-01
+AI harness: Codex 0.172.0
+AI model: gpt-6.2-sol
+
+GUIDANCE
+
+  Fred: "Implement the plan."
+
+DONE
+
+  Candidate version checks use tam-bud. Optional offline Arch Wiki
+  staging resolves its converter in tam-alot.
+
+HANDOFF
+
+  Existing delivery records retain their original exact source pins.

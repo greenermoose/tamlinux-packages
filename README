@@ -3,7 +3,7 @@ TAMLINUX-PACKAGES
 Public delivery definitions for Tamlinux
 <https://github.com/greenermoose/tamlinux>, tamlinux-tools
 <https://github.com/greenermoose/tamlinux-tools>, tam
-<https://github.com/greenermoose/tam>, tam-edit, tam-grid, and libtam
+<https://github.com/greenermoose/tam-bud> and <https://github.com/greenermoose/tam-alot>, tam-edit, tam-grid, and libtam
 <https://github.com/greenermoose/libtam>.
 
 This repository records exact source-install delivery receipts under
