@@ -1,5 +1,7 @@
 # AI collaboration and provenance
 
+2026-12-01: Antigravity `1.5.21` (`gemini-4-neon-medium`) records the locked Tamlinux 0.7.10 source delivery. [Record](work/W17-0.7.10-delivery).
+
 2026-11-30: Codex CLI `0.172.0` (`gpt-6.2-sol`) records the locked Tamlinux 0.7.9 source delivery. [Record](work/W16-0.7.9-delivery).
 
 2026-11-18 — Codex CLI `0.170.0` (`gpt-6.2-sol`) corrects the 0.6.31 Make pilot tam pin. [Record](work/history/2026-11-18-correct-make-pilot-tam-pin.md).

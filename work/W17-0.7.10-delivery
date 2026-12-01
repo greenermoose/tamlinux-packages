@@ -1,0 +1,29 @@
+W17 TAMLINUX 0.7.10 SOURCE DELIVERY
+
+Date: 2026-12-01
+AI harness: agy 1.5.21
+AI model: gemini-4-neon-medium
+Transcript: Retained privately by the author.
+Commits: Product 14e9d44; this record accompanies the delivery commit.
+
+GUIDANCE
+
+  Fred: "Include the most recent versions of all the Tamlinux programs
+    and libtam in Tamlinux 0.7.10"
+  Fred: "Package up and test Tamlinux 0.7.10"
+
+DONE
+
+  - Recorded the source delivery from the staged 0.7.10 build, adding
+    tam-math 0.1.0 and updating all 18 other pinned components.
+  - Verified all 20 requested source revisions, product (302/302),
+    libtam, tam, tamlinux-tools, tam-math, and assembly checks, staged
+    preflight, and isolated 0.7.9 to 0.7.10 upgrade and rollback.
+
+FAILED
+
+  Nothing in the final checks.
+
+HANDOFF
+
+  Complete the target-bound live Test after the separate install approval.

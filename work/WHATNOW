@@ -2,10 +2,15 @@ WHATNOW
 
 What tamlinux-packages is doing now and what comes next.
 
-Updated: 2026-11-30, with W16
+Updated: 2026-12-01, with W17
 
 
 STATE
+
+  W17 records the Tamlinux 0.7.10 source delivery, adding tam-math 0.1.0
+  and updating all 18 other pinned components. All 20 requested source
+  revisions match the staged manifest. The isolated upgrade from 0.7.9
+  and rollback passed.
 
   W16 records the Tamlinux 0.7.9 source delivery. All 17 requested
   component revisions match the staged manifest. The isolated upgrade
