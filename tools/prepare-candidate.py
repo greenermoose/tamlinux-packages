@@ -512,7 +512,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--product', default=str(ROOT.parent / 'tamlinux'))
     p.add_argument('--evidence')
     p = sub.add_parser('fleet-profiles', help='build follower HM profiles for the pinned assembly')
-    p.add_argument('--consumer', default=str(ROOT.parent / 'config-fred-tamlinux'),
+    p.add_argument('--consumer', default=str(ROOT.parent / 'tamlinux-private'),
                    help='consumer flake; system/fleet-profiles.json supplies default profiles')
     p.add_argument('--profile', action='append',
                    help='homeConfigurations profile (repeatable; overrides local defaults)')
@@ -524,7 +524,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--scope', required=True)
     p.add_argument('--extra')
     p.add_argument('--native-archive')
-    p.add_argument('--consumer', default=str(ROOT.parent / 'config-fred-tamlinux'))
+    p.add_argument('--consumer', default=str(ROOT.parent / 'tamlinux-private'))
     p.add_argument('--profile', action='append',
                    help='homeConfigurations profile (repeatable; overrides local defaults)')
     p.add_argument('--skip-fleet-profiles', action='store_true',

@@ -1,7 +1,7 @@
 # Package/Test speed
 
 Tamlinux 0.6.6 focuses on cutting Package→Test machine time. Timing lives in
-`improvements-fred-tamlinux/timing/`.
+`tamlinux-private/timing/`.
 
 ## Measured baseline (0.6.2–0.6.5)
 
