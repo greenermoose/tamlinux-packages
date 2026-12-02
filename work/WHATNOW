@@ -1,97 +1,11 @@
 WHATNOW
 
-What tamlinux-packages is doing now and what comes next.
-
-Updated: 2026-12-01, with W18
-
-
 STATE
 
-  The Guide development owners are tam-bud and tam-alot (W18).
-
-  W17 records the Tamlinux 0.7.10 source delivery, adding tam-math 0.1.0
-  and updating all 18 other pinned components. All 20 requested source
-  revisions match the staged manifest. The isolated upgrade from 0.7.9
-  and rollback passed.
-
-  W16 records the Tamlinux 0.7.9 source delivery. All 17 requested
-  component revisions match the staged manifest. The isolated upgrade
-  from 0.7.8 and rollback passed.
-
-  Use tam-grid in the package README.
-
-  The assembly and delivery tools for Tamlinux candidates. The working
-  branch was renamed from develop to dev on 2026-11-20 under D272; no
-  version or source pin changed (W1).
-
-  W14 recorded deliveries/tamlinux-0.7.7.json on dev (tamlinux 802eac4,
-  upgrading tam-pane to 0.4.5+ at 3343910, tam-clam at 1943fdf,
-  tam-knox to 1.1.6 at 2f06387, and tam corpus to 0.141.0 at 6524a84,
-  carrying forward the other eight sibling pins from 0.7.6).
-
-  W13 recorded deliveries/tamlinux-0.7.6.json on dev (tamlinux 6350c89,
-  adding tam-keys 0.1.9 at 95321c7, upgrading tam-pane to 0.4.3 at
-  9688bc8 and tam-knox to 1.1.5 at 912f284, carrying forward the other
-  nine sibling pins from 0.7.5).
-
-  W12 recorded the 0.7.5 source delivery with tam-pane 0.4.1.
-  The other ten sibling pins carry forward from 0.7.4.
-
-  W11 recorded deliveries/tamlinux-0.7.4.json on dev (tamlinux f5fb27b,
-  Northern Torch cultivar fix + build-time guard; all 11 sibling component
-  pins unchanged from 0.7.3, source-install backend).
-
-  W10 recorded deliveries/tamlinux-0.7.3.json on dev (tamlinux 8f34bc6,
-  tam-pane 2de3b52, tam-hide 9d4fe8b, tam-last 673777d, source-install
-  backend).
-
-  W9 retired the dead tam-bundle workflow backend and test in
-  tools/candidate-workflow.py and tests/test_candidate_workflow.py
-  (196 tests passing) and recorded deliveries/tamlinux-0.7.2.json on
-  dev (tamlinux cdc8843, source-install backend).
-
-  W8 recorded deliveries/tamlinux-0.6.42.json on dev (tamlinux 724b78a,
-  tam-last ec39c8c, tam e4b30e1, libtam a3e0901, tam-edit 4df178c,
-  tam-clam fbbc4b1).
-
-  W7 recorded deliveries/tamlinux-0.6.41.json on dev (tamlinux eef11a5,
-  tam-last ec39c8c, tam e4b30e1, libtam a3e0901, tam-edit 4df178c,
-  tam-clam fbbc4b1).
-
-  W6 recorded deliveries/tamlinux-0.6.40.json on dev (tamlinux 653ddcc,
-  tam e4b30e1, libtam a3e0901, tam-edit 4df178c, tam-last 84cadd8,
-  tam-clam fbbc4b1).
-
-  W5 recorded deliveries/tamlinux-0.6.39.json on dev (tamlinux 6c25d11,
-  tam e4b30e1, libtam a3e0901, tam-edit 4df178c, tam-last 84cadd8,
-  tam-clam fbbc4b1).
-
-  W4 recorded deliveries/tamlinux-0.6.38.json on dev (tamlinux cffdcf6,
-  tam 14676d4).
-
-  Candidate preparation now checks for dev in each source repo and
-  publishes component commits to refs/heads/dev.
-
-  D278 retired docs/ai/: the 108 old records are read-only history in
-  work/history/ and candidate preparation writes there (W2). No live
-  docs/ai folder remains in this repository. Two moved records that
-  still linked to the old tamlinux path were repaired in W3.
-
+  Retired on 2026-12-01. Deliveries and notes moved to tamlinux;
+  rootstock and candidate tools moved to tam-bud/grow/; desktop probes
+  moved to tam-stem/tools/. Ready to archive on GitHub.
 
 NEXT
 
-  No packaging work is queued. Candidate preparation, Test, Run and
-  Release happen only on Fred's word.
-
-
-WAITING FOR FRED
-
-  - Which candidate comes next.
-
-
-WATCH OUT
-
-  - Candidate preparation writes exact commit pins; never promote a
-    branch or activate software from this checkout.
-  - Older records are read-only history in work/history/. New
-    sessions use work/W<n>-<name> records.
+  None. Do not add new work here.

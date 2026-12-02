@@ -1,33 +1,13 @@
-TAMLINUX-PACKAGES
+TAMLINUX-PACKAGES (RETIRED)
 
-Public delivery definitions for Tamlinux
-<https://github.com/greenermoose/tamlinux>, tamlinux-tools
-<https://github.com/greenermoose/tamlinux-tools>, tam
-<https://github.com/greenermoose/tam-bud> and <https://github.com/greenermoose/tam-alot>, tam-edit, tam-grid, and libtam
-<https://github.com/greenermoose/libtam>.
+This repository is retired. Its active contents have moved to:
 
-This repository records exact source-install delivery receipts under
-<deliveries/> for Test and Run. Gate A closed with released 0.4.8 and Blue
-Sparkler released as 0.5.12; dev continues on 0.6 (KBN WB). Product
-source lives in the component repositories; bespoke Tamlinux software builds
-and installs directly from pinned Git commits with `make` and `make install`
-(Nix, Home Manager, and `tam-bundle` are retired).
+- Cultivar delivery records (deliveries/) and version notes (notes/):
+  https://github.com/greenermoose/tamlinux
+- Scion grow/install/rollback engine and rootstock/candidate tools:
+  https://github.com/greenermoose/tam-bud (under grow/)
+- Desktop/session audit probes:
+  https://github.com/greenermoose/tam-stem (under tools/)
 
-The deployment contract <docs/deployment.md> requires Test and Run to install
-a recorded candidate delivery built from pinned Git commits. Login is
-console-first <docs/console-startup.md>. See docs/README <docs/README> for
-the operational doc index.
-
-Source behavior and ordinary build interfaces belong in their component
-repositories. Delivery records and rootstock package verification belong
-here.
-
-GNU GPL v3 or later. See <LICENSE> and AI blame <AI-BLAME.md>.
-
-Software defect tracker <bugs/README-bugs.md>: report reproducible defects
-beside their source.
-
-When rebuilding an older source delivery whose lock lists tam-data, use
-that delivery's product revision. Pass REPOS pointing to a directory
-with the sibling clones, including a tam-data symlink to the current
-tam-grid clone. The old lock still selects the original component commit.
+Historical Nix, tam-bundle, and tam-nut recipes remain in this
+repository's Git history for reference only.
